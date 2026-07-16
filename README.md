@@ -11,18 +11,32 @@ writes.
 
 ## Install
 
-Run it without installing anything (once published to npm):
+Run it without installing anything using `npx` (needs Node 20+):
 
 ```bash
+# Browse a repo interactively
 npx atproto-inspect srtfisher.bsky.social
+
+# A DID works too
+npx atproto-inspect did:plc:xxxx
+
+# Point at a specific PDS (self-hosted repos, custom DIDs)
+npx atproto-inspect did:plc:bvbng3pv43ugysgkvhhalfcw --pds pds.chicago-com.alley.dev
+
+# Non-interactive, for scripting
+npx atproto-inspect srtfisher.bsky.social --json
+npx atproto-inspect srtfisher.bsky.social --dump app.bsky.feed.post > posts.json
 ```
 
-Or install the `atp` command globally:
+Or install the `atp` command globally so you can drop the `npx`:
 
 ```bash
 npm install -g atproto-inspect
 atp srtfisher.bsky.social
 ```
+
+> The commands below use `atp`; prefix any of them with `npx atproto-inspect`
+> instead if you'd rather not install it.
 
 ### From source
 
