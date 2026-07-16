@@ -21,7 +21,7 @@ npx atproto-inspect srtfisher.bsky.social
 npx atproto-inspect did:plc:xxxx
 
 # Point at a specific PDS (self-hosted repos, custom DIDs)
-npx atproto-inspect did:plc:bvbng3pv43ugysgkvhhalfcw --pds pds.chicago-com.alley.dev
+npx atproto-inspect did:plc:xxxx --pds pds.example.com
 
 # Non-interactive, for scripting
 npx atproto-inspect srtfisher.bsky.social --json
@@ -58,7 +58,7 @@ atp                            # prompts for a handle
 # Point at a specific PDS (bare host or full URL). With --pds, the PDS is
 # queried directly and public identity resolution is skipped — so a self-hosted
 # PDS + DID works even when the DID isn't in the public PLC directory:
-atp did:plc:bvbng3pv43ugysgkvhhalfcw --pds pds.chicago-com.alley.dev
+atp did:plc:xxxx --pds pds.example.com
 ```
 
 ### Navigation
