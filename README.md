@@ -11,6 +11,21 @@ writes.
 
 ## Install
 
+Run it without installing anything (once published to npm):
+
+```bash
+npx atproto-inspect srtfisher.bsky.social
+```
+
+Or install the `atp` command globally:
+
+```bash
+npm install -g atproto-inspect
+atp srtfisher.bsky.social
+```
+
+### From source
+
 ```bash
 npm install
 npm run build
@@ -89,6 +104,11 @@ test/        vitest unit + render tests
 ```
 
 The data layer has no React dependency and is unit-tested independently of the UI.
+
+## Releasing
+
+Releases are tag-driven — bump the version and push the tag, and CI publishes to
+npm and cuts the GitHub release. See [RELEASING.md](./RELEASING.md).
 
 ## License
 

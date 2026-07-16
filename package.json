@@ -18,7 +18,23 @@
     "start": "node dist/cli.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm run test",
+    "release:patch": "npm version patch && git push --follow-tags",
+    "release:minor": "npm version minor && git push --follow-tags",
+    "release:major": "npm version major && git push --follow-tags"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srtfisher/atproto-inspect.git"
+  },
+  "homepage": "https://github.com/srtfisher/atproto-inspect#readme",
+  "bugs": {
+    "url": "https://github.com/srtfisher/atproto-inspect/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "atproto",
