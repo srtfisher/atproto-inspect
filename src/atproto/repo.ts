@@ -40,6 +40,7 @@ export async function describeRepo(
     handle: data.handle,
     handleIsCorrect: data.handleIsCorrect ?? false,
     collections: [...data.collections].sort(),
+    didDoc: data.didDoc ?? null,
   };
 }
 

@@ -17,6 +17,7 @@ export interface RepoDescription {
   handle: string;
   handleIsCorrect: boolean;
   collections: string[];
+  didDoc: unknown;
 }
 
 export interface RecordRef {

@@ -1,4 +1,5 @@
 import { IdResolver, getPds, getHandle } from "@atproto/identity";
+import { describeRepo } from "./repo.js";
 import type { Identity } from "./types.js";
 
 const idResolver = new IdResolver();
@@ -18,6 +19,19 @@ function isDid(input: string): boolean {
   return input.trim().toLowerCase().startsWith("did:");
 }
 
+/** Accept a bare host (pds.example.dev) or a full URL and return a clean origin. */
+export function normalizePds(input: string): string {
+  const trimmed = input.trim().replace(/\/+$/, "");
+  const withScheme = /^https?:\/\//.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+  try {
+    return new URL(withScheme).origin;
+  } catch {
+    throw new IdentityError(`Invalid PDS URL: "${input}"`);
+  }
+}
+
 /**
  * Resolve a handle or DID into a full identity: DID, PDS endpoint, DID document,
  * and a bi-directional handle verification flag.
@@ -31,6 +45,28 @@ export async function resolveIdentity(
 ): Promise<Identity> {
   const raw = input.trim();
   if (!raw) throw new IdentityError("No handle or DID provided.");
+
+  // Fast path: an explicit PDS is authoritative for the repos it hosts, so ask
+  // it directly and skip public identity resolution (plc.directory / DNS). This
+  // is what lets a self-hosted PDS + DID work even when the DID isn't published
+  // to the public directory.
+  if (pdsOverride) {
+    const pds = normalizePds(pdsOverride);
+    const desc = await describeRepo(pds, raw).catch((err: unknown) => {
+      const message = err instanceof Error ? err.message : String(err);
+      throw new IdentityError(
+        `Could not read repo for "${raw}" on ${pds}: ${message}`,
+      );
+    });
+    return {
+      input: raw,
+      handle: desc.handle || null,
+      did: desc.did,
+      pds,
+      didDoc: desc.didDoc,
+      handleVerified: desc.handleIsCorrect,
+    };
+  }
 
   let did: string;
   let declaredHandle: string | null;
@@ -55,7 +91,7 @@ export async function resolveIdentity(
 
   declaredHandle = getHandle(didDoc) ?? null;
 
-  const pds = pdsOverride ?? getPds(didDoc) ?? null;
+  const pds = getPds(didDoc) ?? null;
   if (!pds) {
     throw new IdentityError(
       `No PDS endpoint found in the DID document for "${did}". Pass --pds to override.`,

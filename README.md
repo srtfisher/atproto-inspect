@@ -25,6 +25,11 @@ Requires Node 20+.
 atp srtfisher.bsky.social      # launch and browse
 atp did:plc:xxxx               # a DID works too
 atp                            # prompts for a handle
+
+# Point at a specific PDS (bare host or full URL). With --pds, the PDS is
+# queried directly and public identity resolution is skipped — so a self-hosted
+# PDS + DID works even when the DID isn't in the public PLC directory:
+atp did:plc:bvbng3pv43ugysgkvhhalfcw --pds pds.chicago-com.alley.dev
 ```
 
 ### Navigation
@@ -55,7 +60,9 @@ atp <handle> --pds https://my.pds          # override PDS discovery
 ## How it works
 
 1. **Resolve identity** — handle → DID (`@atproto/identity`), then DID document →
-   PDS endpoint, with a bi-directional handle-verification check.
+   PDS endpoint, with a bi-directional handle-verification check. When `--pds` is
+   given, this step is skipped: the PDS is queried directly via `describeRepo`,
+   which returns the DID, handle, and DID document authoritatively.
 2. **Describe repo** — `com.atproto.repo.describeRepo` lists collections.
 3. **List / get records** — `listRecords` (paginated, loaded incrementally so you
    can browse as it fetches) and `getRecord`.
