@@ -1,31 +1,30 @@
 # Releasing
 
 Releases are **tag-driven**. Pushing a `v*` tag triggers
-`.github/workflows/release.yml`, which tests, publishes to npm (with
-provenance), and creates the GitHub release from the matching `CHANGELOG.md`
-section.
+`.github/workflows/release.yml`, which tests, publishes to npm via **trusted
+publishing (OIDC)** — no token — and creates the GitHub release from the
+matching `CHANGELOG.md` section. Provenance is generated automatically.
 
 ## One-time setup
 
-1. Create an **npm automation token** (npmjs.com → Access Tokens → Generate →
-   _Automation_).
-2. Add it to the repo as a secret named **`NPM_TOKEN`**
-   (`gh secret set NPM_TOKEN`).
+Trusted publishing is configured per-package, so the package must exist first.
 
-That's it — GitHub's built-in token handles creating the release, and npm
-provenance uses the workflow's OIDC identity.
+1. **First publish, by hand** (also creates the package on npm):
 
-### First publish
+   ```bash
+   npm login
+   npm publish --access public
+   ```
 
-The `v0.1.0` tag was created before this workflow existed, so publish the
-current version once by hand:
+2. **Configure the trusted publisher** on npmjs.com → the package →
+   _Settings → Trusted Publishing → Add_:
+   - Provider: **GitHub Actions**
+   - Repository: `srtfisher/atproto-inspect`
+   - Workflow filename: `release.yml`
 
-```bash
-npm login
-npm publish --access public
-```
-
-Every release after that goes through the tag flow below.
+That's it — no `NPM_TOKEN` secret. The release workflow already requests the
+`id-token: write` permission OIDC needs, and GitHub's built-in token creates the
+release. Every release after the first goes through the tag flow below.
 
 ## Cutting a release
 
