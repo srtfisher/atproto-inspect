@@ -1,0 +1,48 @@
+{
+  "name": "atproto-inspect",
+  "version": "0.1.0",
+  "description": "Interactive terminal inspector for debugging ATProto (Bluesky) repositories and records.",
+  "type": "module",
+  "bin": {
+    "atp": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "atproto",
+    "bluesky",
+    "cli",
+    "tui",
+    "ink",
+    "debug"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@atproto/api": "^0.20.29",
+    "@atproto/identity": "^0.5.6",
+    "ink": "^7.1.1",
+    "ink-spinner": "^5.0.0",
+    "ink-text-input": "^6.0.0",
+    "react": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "ink-testing-library": "^4.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}
